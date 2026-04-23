@@ -89,3 +89,33 @@
 ### Reflection
 
 > The Agent did not delete or overwrite my Activity 1 code, and my Developer Profile remained intact in `page.tsx`. I learned that it is important to clearly tell the Agent which parts of the project must be preserved, especially when it is modifying multiple files at once. I also learned to review the changes carefully before accepting them and to guide the Agent with more specific prompts when something needs to be fixed, such as mobile responsiveness.
+
+## Activity 3: Server-Side Data with Supabase
+
+### Prompt 1
+
+**What I asked:**
+
+> Create a new page at `src/app/projects/page.tsx` that fetches data from the `projects` table in Supabase and displays each project as a card using shadcn/ui components. Each card should show the title, description, and status, with the status displayed as a colored badge: green for active, blue for completed, and gray for archived. Use the existing dashboard layout from Activity 2.
+
+**What happened:**
+
+> The Agent created the projects page and implemented it as an async Server Component. It fetched the data directly using `await` inside the component instead of using `useEffect` or `useState`. The projects were displayed using shadcn Card components, and each project included a color-coded status badge. I reviewed the code to confirm it followed the server-first approach correctly, and no corrections were needed.
+
+---
+
+### Prompt 2
+
+**What I asked:**
+
+> The breadcrumb in `src/app/layout.tsx` always shows "Overview" because the page name is hardcoded. Extract the breadcrumb into its own client component at `src/components/breadcrumb-nav.tsx` that uses `usePathname()` from `next/navigation` to display the correct page name. Map `/` to `Overview`, `/projects` to `Projects`, and `/settings` to `Settings`. Keep `ITDEV-164` as the first breadcrumb segment. Then update `layout.tsx` to use the new component.
+
+**What happened:**
+
+> The Agent created a new `breadcrumb-nav.tsx` file as a Client Component and used `usePathname()` to determine the current route. It mapped each route to the correct page name and preserved `ITDEV-164` as the first breadcrumb segment. After updating the layout to use this component, the breadcrumb changed dynamically when navigating between pages. This showed how Client Components are used when browser-based state, like the current route, is required.
+
+---
+
+### Reflection
+
+> Fetching data on the server feels much simpler compared to the `useEffect` pattern used in Web Programming 1. Previously, I had to manage state, loading indicators, and asynchronous logic in the browser before data would appear. In this activity, the data is fetched directly on the server using `async/await`, and the page renders with the data already available. This makes the code cleaner, improves performance, and keeps API keys secure since they are not exposed to the client. What surprised me most was how little code was required to connect Supabase and display real data using the App Router.
