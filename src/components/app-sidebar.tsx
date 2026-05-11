@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Home, FolderOpen, Settings } from "lucide-react"
+import { User } from "@supabase/supabase-js"
 
 import {
   Sidebar,
@@ -11,7 +12,10 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarFooter,
+  SidebarSeparator,
 } from "@/components/ui/sidebar"
+import { SignOutButton } from "@/components/sign-out-button"
 
 const navigationItems = [
   {
@@ -31,7 +35,11 @@ const navigationItems = [
   },
 ]
 
-export function AppSidebar() {
+interface AppSidebarProps {
+  user?: User | null;
+}
+
+export function AppSidebar({ user }: AppSidebarProps) {
   const pathname = usePathname()
 
   return (
@@ -68,6 +76,20 @@ export function AppSidebar() {
           })}
         </SidebarMenu>
       </SidebarContent>
+
+      {user && (
+        <>
+          <SidebarSeparator />
+          <SidebarFooter className="px-2 py-4">
+            <div className="space-y-3">
+              <div className="text-xs text-muted-foreground">
+                <p className="font-medium text-foreground truncate">{user.email}</p>
+              </div>
+              <SignOutButton />
+            </div>
+          </SidebarFooter>
+        </>
+      )}
     </Sidebar>
   )
 }

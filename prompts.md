@@ -158,3 +158,55 @@
 > The Schema-First approach with Zod made form validation feel more organized compared to previous courses. Instead of writing validation logic in multiple places, the schema defines the rules once and both the client and server use the same validation rules.
 >
 > Zod helps prevent invalid or junk data from reaching the database because the form data is validated on the client and then validated again on the server before inserting into Supabase. In previous courses, validation was mostly handled with HTML attributes and manual `if` statements, which was harder to maintain and easier to bypass.
+
+## Activity 5: Securing the App with Supabase Auth
+
+### Prompt 1
+
+**What I asked:**
+
+> Implement Supabase Authentication in the existing dashboard project.
+> Create a login page, protect routes using `middleware.ts`, add sign in
+> and sign out functionality, and scope project data so authenticated
+> users only see their own projects. Use the existing dashboard layout
+> and match the current styling.
+
+**What happened:**
+
+> The Agent created and modified multiple files across the project. It
+> added authentication pages, middleware protection, sign in and sign out
+> functionality, and updated the project queries to scope data to the
+> authenticated user. The login flow and protected routes worked correctly
+> after testing.
+
+---
+
+### Prompt 2
+
+**What I asked:**
+
+> Fix the authentication flow to use `getUser()` instead of `getSession()`
+> in middleware and server components. Also correct the redirect behavior
+> after login so authenticated users are redirected to the dashboard.
+
+**What happened:**
+
+> The Agent updated the authentication flow and corrected the redirect
+> behavior after login. Using `getUser()` made the authentication checks
+> more reliable in middleware and protected pages. After the fix, the
+> login and redirect flow worked correctly throughout the app.
+
+---
+
+### Reflection
+
+> What surprised me most was how many files needed to change to fully add
+> authentication. The Agent updated middleware, login pages, navigation,
+> Supabase utilities, and database queries across the project. I also had
+> to include important files in the Working Set so the Agent could match
+> the existing structure and styling correctly.
+>
+> Middleware-based authentication feels cleaner than checking login status
+> inside every page component because the route protection happens before
+> the page loads. This avoids repeating authentication logic across the
+> application and keeps protected routes more secure.
