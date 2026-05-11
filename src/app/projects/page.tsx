@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { supabase } from "@/lib/supabase";
+import { createClient } from "@/lib/supabase/server";
 
 const statusStyles: Record<string, string> = {
   active: "bg-emerald-100 text-emerald-700",
@@ -22,8 +22,9 @@ type Project = {
 };
 
 export default async function ProjectsPage() {
-  const { data, error } = await supabase.from<Project>("projects").select("*");
-  const projects = data ?? [];
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("projects").select("*");
+  const projects = (data as Project[]) ?? [];
 
   return (
     <div className="space-y-8">
@@ -50,7 +51,7 @@ export default async function ProjectsPage() {
         </div>
       ) : projects.length === 0 ? (
         <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
-          No projects were found in the Supabase "projects" table.
+          No projects were found in the Supabase &quot;projects&quot; table.
         </div>
       ) : (
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">

@@ -3,7 +3,7 @@
 import { z } from "zod"
 
 import { projectSchema } from "@/lib/schemas"
-import { supabase } from "@/lib/supabase"
+import { createServerActionClient } from "@/lib/supabase/server-action"
 
 export type CreateProjectResult =
   | { success: true }
@@ -16,10 +16,12 @@ export async function createProject(data: z.infer<typeof projectSchema>): Promis
     return {
       success: false,
       error: {
-        message: parsed.error.errors.map((item) => item.message).join(", ") || "Invalid project data",
+        message: parsed.error.issues?.map((item) => item.message).join(", ") || "Invalid project data",
       },
     }
   }
+
+  const supabase = await createServerActionClient()
 
   const { error } = await supabase.from("projects").insert(parsed.data)
 
