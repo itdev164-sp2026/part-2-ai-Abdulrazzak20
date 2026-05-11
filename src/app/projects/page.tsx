@@ -1,5 +1,7 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 const statusStyles: Record<string, string> = {
@@ -25,15 +27,21 @@ export default async function ProjectsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-2">
-        <p className="text-sm font-medium uppercase tracking-[0.24em] text-muted-foreground">
-          Projects
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight">Project portfolio</h1>
-        <p className="max-w-3xl text-muted-foreground sm:text-base">
-          A consolidated view of all Supabase-backed projects, each with a current
-          status and summary to help you scan progress at a glance.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-2">
+          <p className="text-sm font-medium uppercase tracking-[0.24em] text-muted-foreground">
+            Projects
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight">Project portfolio</h1>
+          <p className="max-w-3xl text-muted-foreground sm:text-base">
+            A consolidated view of all Supabase-backed projects, each with a current
+            status and summary to help you scan progress at a glance.
+          </p>
+        </div>
+
+        <Button asChild variant="secondary" size="sm">
+          <Link href="/projects/new">New Project</Link>
+        </Button>
       </div>
 
       {error ? (

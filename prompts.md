@@ -119,3 +119,42 @@
 ### Reflection
 
 > Fetching data on the server feels much simpler compared to the `useEffect` pattern used in Web Programming 1. Previously, I had to manage state, loading indicators, and asynchronous logic in the browser before data would appear. In this activity, the data is fetched directly on the server using `async/await`, and the page renders with the data already available. This makes the code cleaner, improves performance, and keeps API keys secure since they are not exposed to the client. What surprised me most was how little code was required to connect Supabase and display real data using the App Router.
+
+## Activity 4: AI-Driven Forms & Validation
+
+### Prompt 1
+
+**What I asked:**
+
+> Create a Zod validation schema in a new file `src/lib/schemas.ts` for a "Project"
+> with the following fields:
+>
+> * title: string, minimum 3 characters, with a custom error message
+> * description: string, minimum 10 characters, with a custom error message
+> * status: enum with values "active", "completed", "archived"
+>
+> Export the schema and also export the inferred TypeScript type using `z.infer`.
+
+**What happened:**
+
+> The Agent created the schema correctly in `src/lib/schemas.ts`. It added the validation rules using Zod and exported both the schema and inferred TypeScript type using `z.infer`. The custom error messages worked correctly, and no corrections were needed.
+
+---
+
+### Prompt 2
+
+**What I asked:**
+
+> Using the Zod schema from `src/lib/schemas.ts`, create a project creation form using `react-hook-form` and `zodResolver`. Add inline validation errors, a Server Action with server-side Zod validation, and connect the form to the Supabase `projects` table. Also create a `/projects/new` page and add a "New Project" button to the existing projects page. Match the existing dashboard styling.
+
+**What happened:**
+
+> The Agent successfully created and modified multiple files in the project. It connected the form submission to the Server Action correctly and added both client-side and server-side validation using the same Zod schema. The validation messages displayed correctly, toast notifications worked, and successful submissions inserted new projects into Supabase and displayed them on the projects page.
+
+---
+
+### Reflection
+
+> The Schema-First approach with Zod made form validation feel more organized compared to previous courses. Instead of writing validation logic in multiple places, the schema defines the rules once and both the client and server use the same validation rules.
+>
+> Zod helps prevent invalid or junk data from reaching the database because the form data is validated on the client and then validated again on the server before inserting into Supabase. In previous courses, validation was mostly handled with HTML attributes and manual `if` statements, which was harder to maintain and easier to bypass.
