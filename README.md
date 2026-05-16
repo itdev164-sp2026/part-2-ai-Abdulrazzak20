@@ -81,3 +81,7 @@ src/
 | `npm run build` | Production build             |
 | `npm run start` | Serve production build       |
 | `npm run lint`  | Run ESLint                   |
+
+## Live Site
+
+Deployed at: https://part-2-ai-wardr1997-1-drab.vercel.app
